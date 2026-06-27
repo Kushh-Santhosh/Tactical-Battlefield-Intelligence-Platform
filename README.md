@@ -1,105 +1,278 @@
-# AI Battlefield Vehicle Recognition & Situational Awareness System
+🛰️ Tactical Battlefield Intelligence Platform
 
-This platform is a production-quality web application demonstrating an AI-powered tactical decision-support dashboard for battlefield vehicle recognition. It provides real-time detection, tracking, analysis, and tactical mapping using a futuristic glassmorphic HUD military aesthetic.
+AI-powered military vehicle detection, battlefield surveillance, tactical analytics, and real-time command dashboard.
 
-## Features
+⸻
 
-- **Futuristic Tactical HUD**: A dark military-grade command-center theme with green overlays, grid patterns, and dynamic radar scanners.
-- **Dual-Mode AI Engine**:
-  - *Simulation Mode*: Runs a high-fidelity stateful model tracker generating vehicle speeds, headings, orientations, coordinates, and laser range finder readings.
-  - *ONNX Mode*: Provides a plug-and-play stub interface for loading real custom YOLO models via ONNX Runtime.
-- **Sensor Status Diagnostics**: Real-time EO camera link overlaid on top of simulated Thermal, Radar, GPS, IMU, and Laser Rangefinder sensor telemetry.
-- **Tactical Battlefield Map**: SVG mapping displaying active threats (red vector arrows and trails), friendly units (blue icons), safe camera cones, and restricted zones.
-- **AI Explainability**: Generates visual recognition correlation matrices explaining classification features (hull, tread shapes, weapon configurations).
-- **Frame Playback Replay**: Permits scrubbing through telemetry buffer frame-by-frame for post-incident intelligence debriefings.
-- **Intelligence Reports**: Exportable data summaries available in PDF (ReportLab generated), CSV, and JSON structures.
+📌 Overview
 
----
+The Tactical Battlefield Intelligence Platform is an AI-powered battlefield surveillance and decision-support system designed to detect, classify, and monitor military vehicles in real time.
 
-## Getting Started
+The platform combines computer vision, tactical visualization, and AI-assisted analysis into a modern command-and-control dashboard inspired by real military monitoring systems.
 
-### 1. Build and Run via Docker Compose (Recommended)
+It supports:
 
-Orchestrate the entire platform (FastAPI backend + React/Nginx frontend) in two steps:
+* 🎥 Live webcam detection
+* 🖼️ Static image intelligence
+* 🚛 Military vehicle recognition
+* 📡 Radar visualization
+* 📈 Telemetry analytics
+* 🤖 AI explainability using Google Gemini
+* ☁️ Roboflow cloud model integration
+* ⚡ Local YOLOv8 fallback detection
 
-```bash
-# Clone/Navigate to project root and launch containers
-docker-compose up --build
-```
+⸻
 
-- Access **HUD Dashboard**: `http://localhost:3000`
-- Access **API Docs**: `http://localhost:8000/docs`
+✨ Features
 
----
+Real-Time AI Detection
 
-### 2. Manual Development Setup
+* Live webcam surveillance
+* Image upload detection
+* High-speed inference
+* Automatic object tracking
+* Bounding box visualization
+* Confidence scoring
 
-If running locally on a laptop without Docker:
+⸻
 
-#### Backend (Python FastAPI)
+Tactical Dashboard
 
-1. Create and activate a Python virtual environment:
-   ```bash
-   cd backend
-   python -m venv venv
-   source venv/bin/activate
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Start the FastAPI server:
-   ```bash
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-   ```
+* Battlefield HUD
+* Live radar sweep
+* Telemetry monitoring
+* Detection timeline
+* AI performance metrics
+* Diagnostics panel
+* Explainability dashboard
 
-#### Frontend (React + TypeScript)
+⸻
 
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Install Node packages:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-4. Access the client at `http://localhost:3000` (requests are automatically proxied to the backend at port 8000).
+Military Vehicle Recognition
 
----
+Supports detection of:
 
-## Directory Structure
+* Main Battle Tank (MBT)
+* Infantry Fighting Vehicle (IFV)
+* Armored Personnel Carrier (APC)
+* Military Truck
+* Engineering Vehicle
+* Self Propelled Artillery
+* Recon Vehicle
+* Air Defense Vehicle
+* Humvee
+* Unknown Vehicles
 
-```
-├── backend/
-│   ├── app/
-│   │   ├── api/          # FastAPI Router & endpoints
-│   │   ├── core/         # Settings configuration
-│   │   ├── db/           # SQLAlchemy & SQLite schemas
-│   │   └── services/     # AI detector engine & PDF report services
-│   ├── Dockerfile
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/   # HUD components (Map, Radar, Settings, Explainability)
-│   │   ├── context/      # Telemetry state context (WebSocket & fallback)
-│   │   ├── App.tsx       # Layout Grid manager
-│   │   └── main.tsx      # Bootstrapping React
-│   ├── tailwind.config.js
-│   ├── vite.config.ts
-│   └── Dockerfile
-└── docker-compose.yml
-```
+⸻
 
----
+AI Explainability
 
-## Integration Guidelines
+Google Gemini provides:
 
-To deploy a custom military vehicle detection model (YOLOv8 ONNX, etc.):
-1. Export your custom model weight checkpoints to `.onnx` format.
-2. Place the file inside the backend filesystem (e.g. `backend/data/weights/custom_yolo.onnx`).
-3. Calibrate the ONNX model loader inside `backend/app/services/detector.py` under the `initialize_onnx` function.
-4. Toggle settings to sync detection output coordinates directly to the frontend WebSocket stream.
+* Scene description
+* Threat assessment
+* Detection summary
+* Tactical observations
+* Battlefield intelligence reports
+
+⸻
+
+Roboflow Integration
+
+Supports custom military datasets for:
+
+* Higher accuracy
+* Military-specific classes
+* Cloud inference
+* Automatic fallback to local YOLOv8
+
+⸻
+
+🏗️ System Architecture
+
+                    Webcam / Image Upload
+                             │
+                             ▼
+                  FastAPI Backend API
+                             │
+        ┌────────────────────┴──────────────────┐
+        │                                       │
+        ▼                                       ▼
+ Roboflow Military Model                 YOLOv8 Local Model
+        │                                       │
+        └────────────────────┬──────────────────┘
+                             ▼
+                    Object Tracking
+                             ▼
+                   Detection Pipeline
+                             ▼
+          Google Gemini Tactical Analysis
+                             ▼
+             React Tactical Command HUD
+
+⸻
+
+🛠 Tech Stack
+
+Frontend
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+
+Backend
+
+* FastAPI
+* Python
+* OpenCV
+* ONNX Runtime
+* SQLite
+
+AI
+
+* YOLOv8
+* Google Gemini API
+* Roboflow Inference API
+
+⸻
+
+📂 Project Structure
+
+backend/
+ ├── app/
+ │    ├── api/
+ │    ├── services/
+ │    ├── db/
+ │    └── core/
+ │
+frontend/
+ ├── src/
+ │    ├── components/
+ │    ├── context/
+ │    └── assets/
+ │
+README.md
+docker-compose.yml
+
+⸻
+
+🚀 Getting Started
+
+1. Clone Repository
+
+git clone https://github.com/Kushh-Santhosh/Tactical-Battlefield-Intelligence-Platform.git
+cd Tactical-Battlefield-Intelligence-Platform
+
+⸻
+
+2. Backend Setup
+
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+⸻
+
+3. Frontend Setup
+
+cd frontend
+npm install
+npm run dev
+
+⸻
+
+4. Start Backend
+
+uvicorn app.main:app --reload
+
+⸻
+
+5. Open Dashboard
+
+Frontend
+
+http://localhost:3000
+
+Backend
+
+http://localhost:8000
+
+Swagger
+
+http://localhost:8000/docs
+
+⸻
+
+🔑 Environment Variables
+
+Create a .env file inside the backend folder.
+
+GOOGLE_API_KEY=YOUR_GOOGLE_GEMINI_API_KEY
+ROBOFLOW_API_KEY=YOUR_ROBOFLOW_API_KEY
+ROBOFLOW_PROJECT=YOUR_PROJECT_NAME
+ROBOFLOW_VERSION=1
+
+⸻
+
+📸 Screenshots
+
+Tactical Dashboard
+
+(Add Screenshot Here)
+
+⸻
+
+Webcam Detection
+
+(Add Screenshot Here)
+
+⸻
+
+Image Upload Detection
+
+(Add Screenshot Here)
+
+⸻
+
+AI Explainability
+
+(Add Screenshot Here)
+
+⸻
+
+🔮 Future Improvements
+
+* Thermal camera support
+* Drone surveillance
+* Multi-camera tracking
+* Battlefield heatmaps
+* Face recognition
+* Automatic target prioritization
+* Live map integration
+* NATO military datasets
+* Edge AI deployment
+* Cloud synchronization
+
+⸻
+
+👨‍💻 Author
+
+Kushal Santhosh
+
+B.Tech Information Technology
+
+CMR University
+
+GitHub
+
+https://github.com/Kushh-Santhosh
+
+⸻
+
+⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+It helps the project reach more developers and motivates future improvements.
